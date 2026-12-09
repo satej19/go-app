@@ -36,6 +36,13 @@ func main() {
 		})
 	})
 
+	router.GET("/api/v1/hello", func(c *gin.Context) {
+		c.JSON(http.StatusOK, APIResponse{
+			Message: "Hello from Go Gin API v1",
+			Status:  "success",
+		})
+	})
+
 	log.Println("Server starting on port 8080")
 
 	if err := router.Run(":8080"); err != nil {
